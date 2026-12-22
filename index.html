@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can't Afford Food ($FEED)</title>
+<meta name="description" content="Google searches for &quot;can't afford food&quot; just hit an all-time high. $FEED sends every creator fee to Feeding America. $1 provides about 10 meals.">
+<meta property="og:title" content="Can't Afford Food ($FEED)">
+<meta property="og:description" content="Searches for &quot;can't afford food&quot; just hit an all-time high. Every $FEED creator fee goes to Feeding America.">
+<meta property="og:image" content="https://cantaffordfood.live/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script src="config.js?v=2"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --soft: #f1f1ef;
+    --ink: #141414;
+    --mute: #6b6b6b;
+    --red: #e3342b;
+    --link: #2546d6;
+    --rule: #dcdcd8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html.intro, html.intro body { overflow: hidden; height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Archivo", system-ui, sans-serif; font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .logo { font-weight: 900; font-stretch: 125%; font-size: 18px; text-decoration: none; letter-spacing: -.01em; }
+  .logo b { color: var(--red); }
+  .nav-links { display: flex; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; font: 700 15px/1 "Archivo", sans-serif; text-decoration: none; padding: 14px 20px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .btn:hover { transform: translateY(-1px); }
+
+  /* ---------- search bar ---------- */
+  .sbar { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 0 20px; height: 54px; box-shadow: 0 2px 10px rgba(0,0,0,.07); font-size: 18px; white-space: nowrap; }
+  .sbar svg { flex: none; width: 20px; height: 20px; color: var(--mute); }
+  .sbar .q { overflow: hidden; text-overflow: ellipsis; }
+  .sbar .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--ink); margin-left: 1px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .suggest { position: absolute; left: 0; right: 0; top: 100%; margin-top: -1px; background: #fff; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 26px 26px; padding: 6px 0 12px; box-shadow: 0 8px 14px rgba(0,0,0,.07); }
+  .suggest div { padding: 7px 20px 7px 52px; font-size: 16px; position: relative; }
+  .suggest div::before { content: ""; position: absolute; left: 22px; top: 50%; width: 12px; height: 12px; margin-top: -7px; border: 2px solid var(--mute); border-radius: 50%; }
+  .suggest div b { font-weight: 700; }
+  .main-search { position: relative; max-width: 620px; z-index: 5; will-change: transform; }
+  .main-search.open .sbar { border-radius: 26px 26px 0 0; box-shadow: none; }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  .hero-top { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: end; padding: 18px 0 10px; }
+  h1 { font-weight: 900; font-stretch: 125%; font-size: clamp(46px, 7.4vw, 104px); line-height: .9; letter-spacing: -.035em; margin: 26px 0 0; }
+  .lead { font-size: 19px; margin: 0 0 20px; max-width: 40ch; }
+  .lead q { quotes: "\201C" "\201D"; font-weight: 700; }
+  .ca { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .ca code { flex: 1; padding: 13px 18px; font: 600 13px/1.3 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+  .ca button { border: 0; border-left: 2px solid var(--ink); background: #fff; font: 700 14px "Archivo", sans-serif; padding: 0 20px; cursor: pointer; color: var(--ink); }
+  .ca button:hover { background: var(--soft); }
+  .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* chart */
+  .chart-box { position: relative; flex: 1; min-height: 300px; margin: 16px 0 36px; }
+  .chart-box > svg#chart { position: absolute; left: 0; right: 0; top: 30px; bottom: 0; width: 100%; height: calc(100% - 30px); overflow: visible; }
+  .chart-cap { position: absolute; left: 0; top: 0; font-size: 14px; color: var(--mute); }
+  .chart-cap strong { color: var(--ink); }
+  .grid line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .axis text { font: 500 12px "Archivo", sans-serif; fill: var(--mute); }
+  #line { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  #area { fill: url(#fade); opacity: 0; transition: opacity .8s; }
+  #area.on { opacity: 1; }
+  .ath { position: absolute; transform: translate(-100%, -50%); display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none; }
+  .ath.on { opacity: 1; transition: opacity .3s; }
+  .ath .lbl { background: var(--red); color: #fff; font-weight: 800; font-stretch: 112%; font-size: 14px; padding: 7px 12px; border-radius: 6px; white-space: nowrap; }
+  .ath .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(227,52,43,.5); animation: pulse 1.6s infinite; margin-right: -8px; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 16px rgba(227,52,43,0); } 100% { box-shadow: 0 0 0 0 rgba(227,52,43,0); } }
+
+  /* reveal after intro */
+  .pre { opacity: 0; transform: translateY(10px); }
+  .shown { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+
+  /* ---------- chaos layer ---------- */
+  #chaos { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+  #chaos .sbar { position: absolute; left: 0; top: 0; transform-origin: 0 0; height: 46px; font-size: 16px; padding: 0 16px; animation: pop .18s ease-out both; }
+  @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+  #chaos.out { opacity: 0; transition: opacity .45s; }
+  #x3 { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; pointer-events: none; opacity: 0; }
+  #x3.on { opacity: 1; }
+  #x3 div { background: var(--red); color: #fff; font-weight: 900; font-stretch: 125%; font-size: clamp(40px, 9vw, 120px); line-height: 1; padding: 14px 28px 18px; letter-spacing: -.03em; transform: rotate(-3deg); text-align: center; }
+  #x3 small { display: block; font-size: .2em; font-weight: 700; letter-spacing: 0; margin-top: 10px; }
+  #skip[hidden] { display: none; }
+  #skip { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #fff; }
+
+  /* ---------- the other line ---------- */
+  .other { background: var(--ink); color: #fff; padding: 84px 0; }
+  .other-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
+  .other h2 { color: #fff; }
+  .meals-num { font-weight: 900; font-stretch: 125%; font-size: clamp(64px, 10vw, 140px); line-height: .85; letter-spacing: -.04em; color: #7ee08a; }
+  .meals-lbl { font-size: 18px; margin-top: 14px; }
+  .bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; margin: 18px 0 10px; }
+  .bar i { display: block; height: 100%; width: 0; background: #7ee08a; border-radius: 999px; }
+  .other p { margin: 0 0 14px; max-width: 46ch; }
+  .other .small { font-size: 14px; color: rgba(255,255,255,.7); }
+  .other a { text-underline-offset: 3px; }
+
+  h2 { font-weight: 900; font-stretch: 125%; font-size: clamp(32px, 4.4vw, 56px); line-height: .95; letter-spacing: -.03em; margin: 0 0 22px; }
+
+  /* ---------- results ---------- */
+  section.results { padding: 88px 0 40px; }
+  .results .sbar { max-width: 620px; margin-bottom: 28px; }
+  .result { max-width: 640px; margin-bottom: 30px; }
+  .result .url { font-size: 13px; color: var(--mute); margin-bottom: 4px; }
+  .result h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .result h3 a { color: var(--link); text-decoration: none; }
+  .result h3 a:hover { text-decoration: underline; }
+  .result p { margin: 0; color: #3b3b3b; }
+
+  /* ---------- why ---------- */
+  section.why { padding: 88px 0 90px; }
+  .why-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; }
+  .why p { font-size: 18px; margin: 0 0 18px; max-width: 58ch; }
+  .buy { background: var(--soft); border-radius: 22px; padding: 28px; align-self: start; }
+  .buy h3 { font-weight: 900; font-stretch: 125%; font-size: 26px; margin: 0 0 12px; letter-spacing: -.02em; }
+  .buy ol { margin: 0 0 20px; padding-left: 20px; }
+  .buy li { margin-bottom: 6px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; font-size: 13px; color: var(--mute); }
+  footer p { margin: 0 0 8px; max-width: 86ch; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 40; }
+  .toast.on { opacity: 1; }
+
+  @media (max-width: 860px) {
+    .hero-top, .other-grid, .why-grid { grid-template-columns: 1fr; gap: 22px; }
+    .chart-box { min-height: 260px; }
+    .nav-links .ghost { display: none; }
+    .logo { font-size: 15px; white-space: nowrap; }
+    .sbar { font-size: 16px; height: 50px; }
+    .suggest div { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <nav class="pre" id="nav">
+      <a class="logo" href="#">Can't Afford Food <b>$FEED</b></a>
+      <div class="nav-links">
+        <a class="btn small ghost" id="xNav" href="#" target="_blank" rel="noopener">Follow on X</a>
+        <a class="btn small" id="buyNav" href="#how-to-buy">Buy $FEED</a>
+      </div>
+    </nav>
+
+    <div class="main-search" id="mainSearch">
+      <div class="sbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+        <span class="q" id="mainQ"></span><span class="caret" id="caret"></span>
+      </div>
+      <div class="suggest" id="suggest" hidden></div>
+    </div>
+
+    <div class="hero-top">
+      <h1 class="pre" id="h1">Can't Afford Food</h1>
+      <div class="pre" id="heroSide">
+        <p class="lead">Google searches for <q>can't afford food</q> just hit an all-time high. Every $FEED creator fee goes to <span class="charity">Feeding America</span>. $1 provides about 10 meals.</p>
+        <div class="ca"><code id="ca">Coming soon</code><button id="copy" type="button">Copy</button></div>
+        <div class="ctas">
+          <a class="btn" id="buy" href="#how-to-buy">Buy $FEED</a>
+          <a class="btn ghost" href="#meals">Meals provided</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-box" id="chartBox">
+      <div class="chart-cap pre" id="chartCap">Google searches for <strong>"can't afford food"</strong>, 2004 to now</div>
+      <svg id="chart" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-label="Line chart: searches for can't afford food rising to an all-time high">
+        <defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3342b" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#e3342b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g class="grid pre" id="grid"></g>
+        <path id="area" d=""/>
+        <path id="line" d=""/>
+      </svg>
+      <svg id="axisSvg" class="pre" style="position:absolute;left:0;right:0;bottom:-24px;height:18px;width:100%;overflow:visible" aria-hidden="true"><g class="axis" id="axis"></g></svg>
+      <div class="ath" id="ath"><span class="lbl">All-time high</span><span class="dot"></span></div>
+    </div>
+  </header>
+</div>
+
+<section class="other" id="meals">
+  <div class="wrap other-grid">
+    <div>
+      <h2>One line is going up. Let's make this one go up faster.</h2>
+      <p>Every $FEED trade sends its creator fee to <a class="charity charity-link" href="#" target="_blank" rel="noopener">Feeding America</a>, through pump.fun Charity Coins.</p>
+    </div>
+    <div>
+      <div class="meals-num" id="mealsNum">0</div>
+      <div class="meals-lbl">meals provided by $FEED</div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barWrap"><i id="bar"></i></div>
+      <p class="small"><span id="raised">$0</span> raised. Goal: <span id="goalMeals">250,000</span> meals (<span id="goalUsd">$25,000</span>). <span id="ddgWrap" hidden>Every donation is on-chain: <a id="ddg" href="#" target="_blank" rel="noopener">see them on donate.gg</a>.</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="why" id="how-to-buy">
+    <div class="why-grid">
+      <div>
+        <h2>Why $FEED</h2>
+        <p>Google searches for "can't afford food" just hit the highest level ever recorded, roughly triple 2021. It's trending on X right now, as workers' share of the US economy drops below 50% for the first time since 1929 and grocery prices sit a third higher than in 2020.</p>
+        <p>$FEED is something CT can actually do about it. Every creator fee goes to <span class="charity">Feeding America</span> through pump.fun's Charity Coins, and every $1 provides around 10 meals through their network of food banks. The more it trades, the more people eat.</p>
+      </div>
+      <div class="buy">
+        <h3>How to buy</h3>
+        <ol>
+          <li>Get Phantom and add some SOL.</li>
+          <li>Copy the CA at the top.</li>
+          <li>Open $FEED on pump.fun and swap SOL for $FEED.</li>
+        </ol>
+        <a class="btn" id="buy2" href="#">Launching soon</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>$FEED is a memecoin with no promise of value or return. Creator fees go to charity through pump.fun Charity Coins and donate.gg. <span class="charity">Feeding America</span> isn't affiliated with $FEED and hasn't endorsed it.</p>
+    <p><button class="btn small ghost" id="replay" type="button">Replay intro</button></p>
+    <p>The chart shows the shape of Google Trends interest for "can't afford food" since 2004 and is drawn for illustration. Meal figures use Feeding America's estimate of about 10 meals per $1.</p>
+  </footer>
+</div>
+
+<div id="chaos" aria-hidden="true"></div>
+<div id="x3" aria-hidden="true"><div>x3 since 2021<small>"can't afford food" searches, all-time high</small></div></div>
+<button class="btn small ghost" id="skip" type="button" hidden>Skip</button>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const C = window.FEED || {};
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const usd = (n) => "$" + fmt(n);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  scrollTo(0, 0);
+  document.getElementById("replay").addEventListener("click", () => { scrollTo(0, 0); location.reload(); });
+
+  /* ---------- settings ---------- */
+  document.querySelectorAll(".charity").forEach((el) => { el.textContent = C.CHARITY_NAME || "Feeding America"; });
+  document.querySelectorAll(".charity-link").forEach((el) => { el.href = C.CHARITY_URL || "https://www.feedingamerica.org/"; });
+  const pumpUrl = C.CA ? "https://pump.fun/coin/" + C.CA : "";
+  if (C.CA) {
+    $("ca").textContent = C.CA;
+    ["buy", "buyNav", "buy2"].forEach((id) => { const a = $(id); a.href = pumpUrl; a.target = "_blank"; a.rel = "noopener"; });
+    $("buy2").textContent = "Buy on pump.fun";
+  } else {
+    $("buy2").addEventListener("click", (e) => e.preventDefault());
+  }
+  if (C.X_URL) $("xNav").href = C.X_URL; else $("xNav").remove();
+  $("copy").addEventListener("click", async () => {
+    if (!C.CA) { toast("CA drops at launch"); return; }
+    try { await navigator.clipboard.writeText(C.CA); toast("CA copied"); } catch (e) { toast("Copy failed, select it instead"); }
+  });
+
+  /* ---------- chart data (shape of the trend, illustrative) ---------- */
+  const W = 1000, H = 400, Y0 = 2004, Y1 = 2026.97;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pts = [];
+  for (let m = 0; m < 276; m++) {
+    const y = Y0 + m / 12;
+    let v = 15 + 3 * Math.sin(m / 1.9) * rnd();
+    if (y > 2008.6 && y < 2010.5) v += 8 * Math.sin(Math.PI * (y - 2008.6) / 1.9);
+    if (y > 2020.15 && y < 2020.6) v += 22 * Math.sin(Math.PI * (y - 2020.15) / .45);
+    if (y >= 2021) v = 31 + Math.pow((y - 2021) / 6, 2.3) * 64 + (rnd() - .5) * 5;
+    if (m === 275) v = 100;
+    pts.push([y, Math.max(6, Math.min(100, v + (m === 275 ? 0 : (rnd() - .5) * 3)))]);
+  }
+  const top = 30, bottom = H - 4;
+  const X = (y) => ((y - Y0) / (Y1 - Y0)) * W;
+  const Yv = (v) => bottom - (v / 100) * (bottom - top);
+  const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Yv(p[1]).toFixed(1)).join(" ");
+  const line = $("line");
+  line.setAttribute("d", d);
+  $("area").setAttribute("d", d + ` L${W} ${bottom} L0 ${bottom} Z`);
+  const g = $("grid");
+  [0, 25, 50, 75, 100].forEach((v) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("x1", 0); l.setAttribute("x2", W); l.setAttribute("y1", Yv(v)); l.setAttribute("y2", Yv(v)); g.appendChild(l); });
+  const ax = $("axis");
+  function drawAxis() {
+    ax.innerHTML = "";
+    const w = $("axisSvg").clientWidth || 1000;
+    const years = w < 500 ? [2004, 2012, 2020, 2026] : [2004, 2008, 2012, 2016, 2020, 2026];
+    years.forEach((yr, i) => {
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", (X(yr) / W) * w); t.setAttribute("y", 13);
+      t.setAttribute("text-anchor", i === 0 ? "start" : i === years.length - 1 ? "end" : "middle");
+      t.textContent = yr; ax.appendChild(t);
+    });
+  }
+  function placeAth() {
+    const svg = $("chart").getBoundingClientRect(), box = $("chartBox").getBoundingClientRect();
+    const last = pts[pts.length - 1];
+    $("ath").style.left = (svg.left - box.left) + (X(last[0]) / W) * svg.width + "px";
+    $("ath").style.top = (svg.top - box.top) + (Yv(last[1]) / H) * svg.height + "px";
+  }
+  drawAxis(); placeAth();
+  addEventListener("resize", () => { drawAxis(); placeAth(); });
+
+  /* ---------- meals ---------- */
+  const raised = Number(C.RAISED_USD) || 0, per = Number(C.MEALS_PER_USD) || 10, goal = Number(C.GOAL_USD) || 25000;
+  $("raised").textContent = usd(raised); $("goalUsd").textContent = usd(goal); $("goalMeals").textContent = fmt(goal * per);
+  const pct = Math.min(100, (raised / goal) * 100);
+  $("barWrap").setAttribute("aria-valuenow", pct.toFixed(0));
+  if (C.DONATE_GG_URL) { $("ddg").href = C.DONATE_GG_URL; $("ddgWrap").hidden = false; }
+  const meals = raised * per;
+  function countUp() {
+    $("bar").style.transition = reduce ? "none" : "width 1.4s ease-out"; $("bar").style.width = pct + "%";
+    if (reduce || !meals) { $("mealsNum").textContent = fmt(meals); return; }
+    const t0 = performance.now();
+    (function step(t) { const k = Math.min(1, (t - t0) / 1400); $("mealsNum").textContent = fmt(meals * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+  }
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { countUp(); io.disconnect(); } }, { threshold: .4 }); io.observe($("meals")); } else countUp();
+
+  /* ---------- intro ---------- */
+  const Q = "can't afford food";
+  const SUGG = ["until payday", "and rent", "for my kids", "what do i do"];
+  const CHAOS = [
+    "can't afford food", "can't afford food until payday", "can't afford groceries", "food bank near me",
+    "can't afford food and rent", "how to eat with no money", "can't afford food for my kids",
+    "cheapest food to live on", "skipping meals to pay rent", "can't afford food", "can't afford food what do i do",
+    "free food near me", "can't afford food", "groceries too expensive", "can't afford food help"
+  ];
+  const LEN = 3000;
+  let skipped = false, done = false;
+
+  function finish() {
+    if (done) return; done = true;
+    $("chaos").innerHTML = ""; $("chaos").classList.remove("out"); $("x3").classList.remove("on");
+    const ms = $("mainSearch");
+    ms.style.transition = "none"; ms.style.transform = "none";
+    $("suggest").hidden = true; ms.classList.remove("open");
+    $("mainQ").textContent = Q; $("caret").style.display = "none";
+    line.style.transition = "none"; line.style.strokeDasharray = "none"; line.style.strokeDashoffset = "0";
+    $("area").classList.add("on"); placeAth(); $("ath").classList.add("on");
+    ["nav", "h1", "heroSide", "chartCap", "grid", "axisSvg"].forEach((id) => $(id).classList.add("shown"));
+    document.documentElement.classList.remove("intro");
+    $("skip").hidden = true;
+    try { localStorage.setItem("feed_seen", "1"); } catch (e) {}
+  }
+  $("skip").addEventListener("click", () => { skipped = true; finish(); });
+
+  async function type(el, text, speed) {
+    for (let i = 1; i <= text.length; i++) { if (skipped) return; el.textContent = text.slice(0, i); await wait(speed + Math.random() * speed * .6); }
+  }
+
+  function spawn(layer, text, vw, vh) {
+    const s = document.createElement("div");
+    s.className = "sbar";
+    const sc = .55 + Math.random() * .7;
+    const w = Math.min(500, vw * .85);
+    const x = -40 + Math.random() * (vw - w * sc + 60), y = -10 + Math.random() * (vh - 30);
+    const rot = (Math.random() - .5) * 7;
+    s.style.width = w + "px";
+    s.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${sc})`;
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg><span class="q"></span>';
+    layer.appendChild(s);
+    const q = s.querySelector(".q"); let i = 0;
+    const iv = setInterval(() => { i += 2; q.textContent = text.slice(0, i); if (i >= text.length) clearInterval(iv); }, 24);
+    if (layer.children.length > 80) layer.firstElementChild.remove();
+  }
+
+  async function intro() {
+    let seen = false; try { seen = localStorage.getItem("feed_seen") === "1"; } catch (e) {}
+    if (seen) $("skip").hidden = false;
+
+    // 1. one search, centred
+    const ms = $("mainSearch"), r = ms.getBoundingClientRect();
+    const dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight * .4 - (r.top + r.height / 2);
+    ms.style.transform = `translate(${dx}px, ${dy}px) scale(1.05)`;
+    await wait(500); if (skipped) return;
+    await type($("mainQ"), Q, 75); if (skipped) return;
+    const sg = $("suggest");
+    sg.innerHTML = SUGG.map((s) => `<div>${Q} <b>${s}</b></div>`).join("");
+    sg.hidden = false; ms.classList.add("open");
+    await wait(1200); if (skipped) return;
+    sg.hidden = true; ms.classList.remove("open"); $("caret").style.display = "none";
+
+    // 2. everyone is searching it
+    const layer = $("chaos"), vw = innerWidth, vh = innerHeight;
+    let gap = 240, t = 0, k = 0;
+    while (t < 3000 && !skipped) { spawn(layer, CHAOS[k++ % CHAOS.length], vw, vh); await wait(gap); t += gap; gap = Math.max(26, gap * .86); }
+    if (skipped) return;
+    $("x3").classList.add("on");
+    await wait(1100); if (skipped) return;
+    layer.classList.add("out"); $("x3").classList.remove("on");
+
+    // 3. search glides home, the line climbs
+    ms.style.transition = "transform .8s cubic-bezier(.6,0,.2,1)"; ms.style.transform = "none";
+    ["chartCap", "grid", "axisSvg"].forEach((id) => $(id).classList.add("shown"));
+    await wait(450); if (skipped) return;
+    layer.innerHTML = ""; layer.classList.remove("out");
+    line.getBoundingClientRect();
+    line.style.transition = "stroke-dashoffset 2.6s cubic-bezier(.5,0,.8,.45)"; line.style.strokeDashoffset = "0";
+    await wait(2600); if (skipped) return;
+    $("area").classList.add("on"); placeAth(); $("ath").classList.add("on");
+    await wait(500); if (skipped) return;
+
+    // 4. into the site
+    ["nav", "h1", "heroSide"].forEach((id, i) => setTimeout(() => $(id).classList.add("shown"), i * 120));
+    await wait(520);
+    finish();
+  }
+
+  // the path uses pathLength so the dash maths works at any size
+  line.setAttribute("pathLength", LEN);
+  if (reduce) finish();
+  else { line.style.strokeDasharray = LEN; line.style.strokeDashoffset = LEN; intro(); }
+
+  let tt;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1600); }
+})();
+</script>
+</body>
+</html>
