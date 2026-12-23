@@ -1,6 +1,6 @@
 // Can't Afford Food site settings. Claude fills in CA at launch and updates RAISED_USD.
 window.FEED = {
-  CA: "",                                   // shows "Coming soon" until set
+  CA: "CRQoP5frAYWyugNhGYc2m3ASejrDReviXPdejncHpump",
   TICKER: "$FEED",
   X_URL: "",                                // e.g. "https://x.com/cantaffordfood"
   CHARITY_NAME: "Feeding America",
