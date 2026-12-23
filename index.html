@@ -61,11 +61,14 @@
   h1 { font-weight: 900; font-stretch: 125%; font-size: clamp(46px, 7.4vw, 104px); line-height: .9; letter-spacing: -.035em; margin: 26px 0 0; }
   .lead { font-size: 19px; margin: 0 0 20px; max-width: 40ch; }
   .lead q { quotes: "\201C" "\201D"; font-weight: 700; }
-  .ca { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .ca { display: flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
   .ca code { flex: 1; padding: 13px 18px; font: 600 13px/1.3 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
   .ca button { border: 0; border-left: 2px solid var(--ink); background: #fff; font: 700 14px "Archivo", sans-serif; padding: 0 20px; cursor: pointer; color: var(--ink); }
   .ca button:hover { background: var(--soft); }
   .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .trend-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin: 0 0 16px 4px; }
+  .trend-link:hover { color: var(--red); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; animation: pulse 1.6s infinite; }
 
   /* chart */
   .chart-box { position: relative; flex: 1; min-height: 300px; margin: 16px 0 36px; }
@@ -172,6 +175,7 @@
       <div class="pre" id="heroSide">
         <p class="lead">Google searches for <q>can't afford food</q> just hit an all-time high. Every $FEED creator fee goes to <span class="charity">Feeding America</span>. $1 provides about 10 meals.</p>
         <div class="ca"><code id="ca">Coming soon</code><button id="copy" type="button">Copy</button></div>
+        <a class="trend-link" href="https://x.com/i/trending/2135243185651949882" target="_blank" rel="noopener"><span class="live-dot"></span>"Can't afford food" is trending on X. See the posts</a>
         <div class="ctas">
           <a class="btn" id="buy" href="#how-to-buy">Buy $FEED</a>
           <a class="btn ghost" href="#meals">Meals provided</a>
