@@ -210,8 +210,8 @@
       <p>Every $FEED trade sends its creator fee to <a class="charity charity-link" href="#" target="_blank" rel="noopener">Feeding America</a>, through pump.fun Charity Coins.</p>
     </div>
     <div>
-      <div class="meals-num" id="mealsNum">0</div>
-      <div class="meals-lbl">meals provided by $FEED</div>
+      <div class="meals-num" id="mealsNum">Soon</div>
+      <div class="meals-lbl" id="mealsLbl">first meals going out as creator fees are donated</div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="barWrap"><i id="bar"></i></div>
       <p class="small"><span id="raised">$0</span> raised. Goal: <span id="goalMeals">250,000</span> meals (<span id="goalUsd">$25,000</span>). <span id="ddgWrap" hidden>Every donation is on-chain: <a id="ddg" href="#" target="_blank" rel="noopener">see them on donate.gg</a>.</span></p>
     </div>
@@ -332,7 +332,9 @@
   const meals = raised * per;
   function countUp() {
     $("bar").style.transition = reduce ? "none" : "width 1.4s ease-out"; $("bar").style.width = pct + "%";
-    if (reduce || !meals) { $("mealsNum").textContent = fmt(meals); return; }
+    if (!meals) return;
+    $("mealsLbl").textContent = "meals provided by $FEED";
+    if (reduce) { $("mealsNum").textContent = fmt(meals); return; }
     const t0 = performance.now();
     (function step(t) { const k = Math.min(1, (t - t0) / 1400); $("mealsNum").textContent = fmt(meals * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
   }
